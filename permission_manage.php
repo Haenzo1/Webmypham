@@ -20,7 +20,7 @@ require __DIR__ . '/components/header.php';
 ?>
 <div class="workspace">
     <?php require __DIR__ . '/components/left.php'; ?>
-    <main class="main-content">
+    <main class="main-content fk-container fk-inner-main">
         <section class="panel rococo-panel">
             <span class="eyebrow">ADMIN · RBAC PERMISSIONS</span>
             <h1>Quản lý phân quyền</h1>
@@ -52,7 +52,7 @@ require __DIR__ . '/components/header.php';
                         </label>
                     </p>
                 <?php endforeach; ?>
-                <button class="btn-rococo-primary" type="submit">Lưu quyền</button>
+                <button class="fk-btn-rose" type="submit">LƯU QUYỀN</button>
             </form>
         </section>
     </main>

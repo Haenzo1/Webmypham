@@ -23,9 +23,9 @@ $shipping = ($subtotal === 0 || $subtotal >= 699000) ? 0 : 30000;
 $grandTotal = $subtotal + $shipping;
 ?>
 
-<section class="page-intro">
-    <span class="eyebrow">FAIRYTALE SHOPPING BAG</span>
-    <h1>❀ Giỏ hàng của bạn</h1>
+<section class="fk-page-header">
+    <span class="fk-eyebrow-rose">FAIRYTALE SHOPPING BAG</span>
+    <h1>Shopping Bag</h1>
     <p>Miễn phí vận chuyển toàn quốc cho đơn hàng từ 699.000₫.</p>
 </section>
 
@@ -114,8 +114,8 @@ $grandTotal = $subtotal + $shipping;
                 <textarea id="note" name="note" rows="3" maxlength="255" placeholder="Ví dụ: Gói quà nơ hồng, giao giờ hành chính..."></textarea>
             </div>
             <div class="form-actions">
-                <button type="submit" class="btn-rococo-primary">♛ Đặt hàng ngay (<?= formatPrice($grandTotal) ?>)</button>
-                <a class="button-link" href="index.php?page=products">Tiếp tục mua sắm</a>
+                <button type="submit" class="fk-btn-rose">ĐẶT HÀNG NGAY (<?= formatPrice($grandTotal) ?>)</button>
+                <a class="fk-btn-outline" href="index.php?page=products">TIẾP TỤC MUA SẮM</a>
             </div>
         </form>
     </section>

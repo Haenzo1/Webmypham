@@ -10,40 +10,39 @@ $stmt->execute();
 $giftItems = $stmt->fetchAll();
 ?>
 
-<section class="page-intro">
-    <span class="eyebrow">ALL-IN GIFT SETS &amp; COLLECTOR ACCESSORIES</span>
-    <h1>❖ Set Quà Tặng &amp; Phụ Kiện Hoàng Gia</h1>
-    <p>Lựa chọn hoàn hảo cho món quà sinh nhật, kỷ niệm hoặc bộ sưu tập tủ trang điểm công chúa Rococo.</p>
+<section class="fk-page-header">
+    <span class="fk-eyebrow-rose">GIFTING &amp; COLLECTOR SETS</span>
+    <h1>Ready-To-Gift &amp; All-In Boxes</h1>
+    <p>Set quà tặng hộp nhạc All-In, gương cầm tay hoàng gia và nước hoa phiên bản giới hạn.</p>
 </section>
 
-<div class="course-grid product-grid">
+<div class="fk-product-grid-4">
     <?php foreach ($giftItems as $item): ?>
-        <article class="course-card product-card">
-            <div class="product-media">
-                <img src="<?= h($item['image_path']) ?>" alt="<?= h($item['name']) ?>">
-                <span class="course-code"><?= h($item['sku']) ?></span>
+        <article class="fk-card">
+            <div class="fk-card-media">
+                <a href="index.php?page=product_detail&id=<?= (int)$item['id'] ?>">
+                    <img src="<?= h($item['image_path']) ?>" alt="<?= h($item['name']) ?>">
+                </a>
                 <?php if (!empty($item['badge'])): ?>
-                    <span class="product-badge"><?= h($item['badge']) ?></span>
+                    <span class="fk-badge-rose"><?= h($item['badge']) ?></span>
                 <?php endif; ?>
+                <form method="POST" action="actions/cart_save.php" class="fk-quick-add-form">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="product_id" value="<?= (int)$item['id'] ?>">
+                    <input type="hidden" name="redirect" value="index.php?page=products&added=1">
+                    <button type="submit" class="fk-quick-add" title="Thêm vào giỏ">+</button>
+                </form>
             </div>
-            <div class="course-body product-body">
-                <div class="product-collection-tag"><?= h($item['collection_name']) ?> · <?= h($item['category']) ?></div>
-                <h2><?= h($item['name']) ?></h2>
-                <p><?= h($item['description']) ?></p>
-                <div class="price-row">
-                    <strong class="price-now"><?= formatPrice($item['price']) ?></strong>
+            <div class="fk-card-info">
+                <h4><a href="index.php?page=product_detail&id=<?= (int)$item['id'] ?>"><?= h($item['name']) ?></a></h4>
+                <p class="fk-card-shade"><?= h($item['collection_name']) ?> · <?= h($item['category']) ?></p>
+                <div class="fk-card-price">
                     <?php if (!empty($item['old_price'])): ?>
-                        <span class="price-old"><?= formatPrice($item['old_price']) ?></span>
+                        <span class="fk-price-sale"><?= formatPrice($item['price']) ?></span>
+                        <span class="fk-price-compare"><?= formatPrice($item['old_price']) ?></span>
+                    <?php else: ?>
+                        <span><?= formatPrice($item['price']) ?></span>
                     <?php endif; ?>
-                </div>
-                <div class="product-actions">
-                    <a class="detail-button" href="index.php?page=product_detail&id=<?= (int)$item['id'] ?>">Chi tiết →</a>
-                    <form method="POST" action="actions/cart_save.php">
-                        <input type="hidden" name="action" value="add">
-                        <input type="hidden" name="product_id" value="<?= (int)$item['id'] ?>">
-                        <input type="hidden" name="redirect" value="index.php?page=products&added=1">
-                        <button class="add-cart-btn" type="submit">+ Giỏ hàng</button>
-                    </form>
                 </div>
             </div>
         </article>

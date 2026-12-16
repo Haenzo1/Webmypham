@@ -20,7 +20,7 @@ require __DIR__ . '/components/header.php';
 ?>
 <div class="workspace">
     <?php require __DIR__ . '/components/left.php'; ?>
-    <main class="main-content">
+    <main class="main-content fk-container fk-inner-main">
         <section class="page-intro">
             <span class="eyebrow">PHÂN QUYỀN · PRODUCT.REPORT</span>
             <h1>Thống kê mỹ phẩm &amp; đơn hàng</h1>

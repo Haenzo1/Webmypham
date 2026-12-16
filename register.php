@@ -70,8 +70,8 @@ require __DIR__ . '/components/header.php';
                 <label for="confirm_password">Nhập lại mật khẩu</label>
                 <input id="confirm_password" type="password" name="confirm_password" required>
             </div>
-            <button class="btn-rococo-primary" type="submit">Đăng ký ngay</button>
-            <a class="button-link" href="login.php">Đã có tài khoản?</a>
+            <button class="fk-btn-rose" type="submit">ĐĂNG KÝ NGAY</button>
+            <a class="fk-btn-outline" href="login.php">ĐÃ CÓ TÀI KHOẢN?</a>
         </form>
     </section>
 </main>

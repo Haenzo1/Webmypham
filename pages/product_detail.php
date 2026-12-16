@@ -1,7 +1,7 @@
 <?php
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) {
-    echo '<section class="panel"><div class="alert alert-error">Mã sản phẩm không hợp lệ.</div><a class="button-link" href="index.php?page=products">Quay lại danh sách</a></section>';
+    echo '<section class="panel"><div class="alert alert-error">Mã sản phẩm không hợp lệ.</div><a class="fk-btn-rose" href="index.php?page=products">Quay lại danh sách</a></section>';
     return;
 }
 
@@ -15,58 +15,64 @@ $stmt->execute([$id]);
 $product = $stmt->fetch();
 
 if (!$product) {
-    echo '<section class="panel"><div class="alert">Không tìm thấy sản phẩm này.</div><a class="button-link" href="index.php?page=products">Quay lại danh sách</a></section>';
+    echo '<section class="panel"><div class="alert">Không tìm thấy sản phẩm này.</div><a class="fk-btn-rose" href="index.php?page=products">Quay lại danh sách</a></section>';
     return;
 }
 
 $swatches = array_filter(array_map('trim', explode(',', (string)$product['swatch_colors'])));
 ?>
 
-<section class="page-intro">
-    <span class="eyebrow"><?= h($product['collection_name']) ?> · <?= h($product['sku']) ?></span>
-    <h1><?= h($product['name']) ?></h1>
-    <p><?= h($product['collection_subtitle']) ?></p>
-</section>
+<div class="fk-breadcrumb">
+    <a href="index.php">Home</a> /
+    <a href="index.php?page=products&collection=<?= h($product['collection_slug']) ?>"><?= h($product['collection_name']) ?></a> /
+    <span><?= h($product['name']) ?></span>
+</div>
 
 <?php if (isset($_GET['added'])): ?>
     <p class="menu-success">Đã thêm sản phẩm vào giỏ hàng! <a href="index.php?page=cart">Tới giỏ hàng &amp; thanh toán →</a></p>
 <?php endif; ?>
 
-<section class="panel detail-layout">
-    <div class="detail-gallery">
-        <div class="cameo-frame">
-            <img src="<?= h($product['image_path']) ?>" alt="<?= h($product['name']) ?>">
-        </div>
+<section class="fk-detail-grid">
+    <div class="fk-detail-media">
+        <img src="<?= h($product['image_path']) ?>" alt="<?= h($product['name']) ?>">
     </div>
-    <div class="detail-info">
-        <span class="product-collection-tag"><?= h($product['category']) ?> · Còn <?= (int)$product['stock'] ?> sản phẩm</span>
-        <div class="price-row" style="margin: 12px 0;">
-            <strong class="price-now" style="font-size: 26px;"><?= formatPrice($product['price']) ?></strong>
+    <div class="fk-detail-info">
+        <span class="fk-eyebrow-rose"><?= h($product['collection_name']) ?> · <?= h($product['sku']) ?></span>
+        <h1><?= h($product['name']) ?></h1>
+        <p class="fk-detail-sub"><?= h($product['category']) ?> · Còn <?= (int)$product['stock'] ?> sản phẩm</p>
+
+        <div class="fk-detail-price">
             <?php if (!empty($product['old_price'])): ?>
-                <span class="price-old"><?= formatPrice($product['old_price']) ?></span>
+                <span class="fk-price-sale"><?= formatPrice($product['price']) ?></span>
+                <span class="fk-price-compare"><?= formatPrice($product['old_price']) ?></span>
+            <?php else: ?>
+                <span><?= formatPrice($product['price']) ?></span>
             <?php endif; ?>
         </div>
-        <p><strong>Tông màu tiêu chuẩn:</strong> <?= h($product['shade']) ?></p>
-        <div class="swatch-row" style="margin-bottom: 14px;">
+
+        <p class="fk-detail-shade"><strong>Shade:</strong> <?= h($product['shade']) ?></p>
+        <div class="fk-swatches" style="justify-content:flex-start;margin:10px 0 18px;">
             <?php foreach ($swatches as $hex): ?>
-                <span class="swatch-dot swatch-lg" style="background: <?= h($hex) ?>;"></span>
+                <span class="fk-swatch fk-swatch-lg" style="background: <?= h($hex) ?>;"></span>
             <?php endforeach; ?>
         </div>
-        <p><?= h($product['description']) ?></p>
 
-        <div class="lore-box">
-            <strong>✦ Câu chuyện bộ sưu tập <?= h($product['collection_name']) ?>:</strong>
-            <p><?= h($product['collection_lore']) ?></p>
-        </div>
+        <p class="fk-detail-desc"><?= h($product['description']) ?></p>
 
-        <form method="POST" action="actions/cart_save.php" class="form-actions" style="margin-top: 18px;">
+        <form method="POST" action="actions/cart_save.php" class="fk-detail-form">
             <input type="hidden" name="action" value="add">
             <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
             <input type="hidden" name="redirect" value="index.php?page=product_detail&id=<?= (int)$product['id'] ?>&added=1">
-            <label for="qty">Số lượng:</label>
-            <input id="qty" type="number" name="quantity" value="1" min="1" max="<?= max(1, (int)$product['stock']) ?>" style="width: 80px; padding: 9px; border-radius: 8px; border: 1px solid #d7bec4;">
-            <button type="submit" class="btn-rococo-primary">❀ Thêm vào giỏ hàng</button>
-            <a class="button-link" href="index.php?page=products">← Danh sách mỹ phẩm</a>
+            <div class="fk-qty-row">
+                <label for="qty">Quantity</label>
+                <input id="qty" type="number" name="quantity" value="1" min="1" max="<?= max(1, (int)$product['stock']) ?>">
+            </div>
+            <button type="submit" class="fk-btn-rose fk-btn-full">ADD TO CART</button>
         </form>
+
+        <div class="fk-lore-note">
+            <strong><?= h($product['collection_name']) ?> Story</strong>
+            <p><?= h($product['collection_lore']) ?></p>
+        </div>
     </div>
 </section>

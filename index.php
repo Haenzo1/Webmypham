@@ -35,14 +35,12 @@ if (!in_array($page, $allowedPages, true)) {
     echo '<div class="workspace">';
     require __DIR__ . '/components/left.php';
 
-    echo '<main class="main-content">
-        <section class="panel rococo-panel">
+    echo '<main class="main-content fk-container" style="padding-top:48px;padding-bottom:64px;">
+        <section class="panel">
             <span class="eyebrow">LỖI 404</span>
             <h1>Không tìm thấy trang</h1>
-            <p>Đường dẫn bạn yêu cầu không hợp lệ trong thế giới cổ tích Fleur Knows.</p>
-            <a class="button-link" href="index.php?page=home">
-                Quay về trang chủ
-            </a>
+            <p>Đường dẫn bạn yêu cầu không hợp lệ.</p>
+            <a class="fk-btn-rose" href="index.php?page=home">Quay về trang chủ</a>
         </section>
     </main></div>';
 
@@ -50,14 +48,13 @@ if (!in_array($page, $allowedPages, true)) {
     exit;
 }
 
-// Tiêu đề các trang
 $pageTitles = [
-    'home' => 'Trang chủ',
-    'products' => 'Danh sách mỹ phẩm',
+    'home' => 'Flower Knows® Official Inspired',
+    'products' => 'Shop All Cosmetics',
     'product_detail' => 'Chi tiết sản phẩm',
-    'collections' => 'Bộ sưu tập Cổ Tích',
-    'gift_sets' => 'Set Quà Tặng All-In',
-    'cart' => 'Giỏ hàng & Thanh toán',
+    'collections' => 'Collections',
+    'gift_sets' => 'Gifting & All-In Sets',
+    'cart' => 'Shopping Bag',
     'menu_add' => 'Thêm danh mục menu'
 ];
 
@@ -77,7 +74,7 @@ require __DIR__ . '/components/header.php';
 
     <?php require __DIR__ . '/components/left.php'; ?>
 
-    <main class="main-content">
+    <main class="main-content <?= $page === 'home' ? 'fk-home-main' : 'fk-container fk-inner-main' ?>">
         <?php require __DIR__ . '/pages/' . $page . '.php'; ?>
     </main>
 

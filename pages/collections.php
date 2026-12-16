@@ -7,25 +7,25 @@ $sql = "SELECT c.*, COUNT(p.id) AS product_count
 $collections = $pdo->query($sql)->fetchAll();
 ?>
 
-<section class="page-intro">
-    <span class="eyebrow">STORYBOOK UNIVERSES</span>
-    <h1>♛ Các Bộ Sưu Tập Cổ Tích</h1>
-    <p>Mỗi bộ sưu tập là một câu chuyện cổ tích với bảng màu, hoa văn chạm nổi và thiết kế bao bì độc bản.</p>
+<section class="fk-page-header">
+    <span class="fk-eyebrow-rose">STORYBOOK UNIVERSES</span>
+    <h1>All Fairytale Collections</h1>
+    <p>Mỗi bộ sưu tập là một thế giới cổ tích với họa tiết chạm nổi và bảng màu độc bản.</p>
 </section>
 
-<div class="collections-grid">
+<div class="fk-collection-list">
     <?php foreach ($collections as $col): ?>
-        <article class="panel collection-showcase-card" style="--col-accent: <?= h($col['accent_color']) ?>; --col-tint: <?= h($col['bg_tint']) ?>;">
-            <div class="collection-showcase-media">
+        <article class="fk-collection-row">
+            <div class="fk-collection-row-media">
                 <img src="<?= h($col['image_path']) ?>" alt="<?= h($col['name']) ?>">
             </div>
-            <div class="collection-showcase-body">
-                <span class="eyebrow"><?= (int)$col['product_count'] ?> SẢN PHẨM</span>
+            <div class="fk-collection-row-body">
+                <span class="fk-eyebrow-rose"><?= (int)$col['product_count'] ?> PRODUCTS</span>
                 <h2><?= h($col['name']) ?></h2>
-                <p class="collection-sub"><?= h($col['subtitle']) ?></p>
+                <p class="fk-collection-sub"><?= h($col['subtitle']) ?></p>
                 <p><?= h($col['lore']) ?></p>
-                <a class="button-link" href="index.php?page=products&collection=<?= h($col['slug']) ?>">
-                    Khám phá <?= h($col['name']) ?> →
+                <a class="fk-btn-rose" href="index.php?page=products&collection=<?= h($col['slug']) ?>">
+                    VIEW COLLECTION
                 </a>
             </div>
         </article>

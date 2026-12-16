@@ -38,17 +38,17 @@ try {
 }
 ?>
 
-<section class="page-intro course-intro">
-    <span class="eyebrow">DỮ LIỆU TỪ MYSQL · BỘ SƯU TẬP FLOWER KNOWS INSPIRED</span>
-    <h1>◈ Danh sách mỹ phẩm cổ tích</h1>
+<section class="fk-page-header">
+    <span class="fk-eyebrow-rose">SHOP ALL · FAIRYTALE COSMETICS</span>
+    <h1>Danh sách mỹ phẩm</h1>
     <p>Lọc theo bộ sưu tập hoặc dòng sản phẩm để lựa chọn thiết kế chạm nổi yêu thích của bạn.</p>
 </section>
 
 <?php if (isset($_GET['added'])): ?>
-    <p class="menu-success">Đã thêm sản phẩm vào giỏ hàng của bạn! <a href="index.php?page=cart">Xem giỏ hàng →</a></p>
+    <p class="menu-success">Đã thêm sản phẩm vào giỏ hàng! <a href="index.php?page=cart">Xem giỏ hàng →</a></p>
 <?php endif; ?>
 
-<section class="panel filter-panel">
+<section class="fk-filter-bar">
     <div class="filter-group">
         <strong>Bộ sưu tập:</strong>
         <a class="filter-chip <?= $selectedCollection === '' ? 'active' : '' ?>"
@@ -78,41 +78,45 @@ try {
 <?php elseif (count($products) === 0): ?>
     <div class="alert">Không tìm thấy mỹ phẩm phù hợp với bộ lọc hiện tại.</div>
 <?php else: ?>
-    <div class="course-grid product-grid">
+    <div class="fk-product-grid-4">
         <?php foreach ($products as $product): ?>
-            <?php $swatches = array_filter(array_map('trim', explode(',', (string)$product['swatch_colors']))); ?>
-            <article class="course-card product-card">
-                <div class="product-media">
-                    <img src="<?= h($product['image_path']) ?>" alt="<?= h($product['name']) ?>">
-                    <span class="course-code"><?= h($product['sku']) ?></span>
+            <?php
+                $swatches = array_filter(array_map('trim', explode(',', (string)$product['swatch_colors'])));
+                $discount = (!empty($product['old_price']) && $product['old_price'] > $product['price'])
+                    ? round((1 - $product['price'] / $product['old_price']) * 100) : 0;
+            ?>
+            <article class="fk-card">
+                <div class="fk-card-media">
+                    <a href="index.php?page=product_detail&id=<?= (int)$product['id'] ?>">
+                        <img src="<?= h($product['image_path']) ?>" alt="<?= h($product['name']) ?>">
+                    </a>
                     <?php if (!empty($product['badge'])): ?>
-                        <span class="product-badge"><?= h($product['badge']) ?></span>
+                        <span class="fk-badge-rose"><?= h($product['badge']) ?></span>
+                    <?php elseif ($discount > 0): ?>
+                        <span class="fk-badge-rose"><?= $discount ?>% OFF</span>
                     <?php endif; ?>
+                    <form method="POST" action="actions/cart_save.php" class="fk-quick-add-form">
+                        <input type="hidden" name="action" value="add">
+                        <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                        <input type="hidden" name="redirect" value="index.php?page=products&added=1">
+                        <button type="submit" class="fk-quick-add" title="Thêm nhanh vào giỏ">+</button>
+                    </form>
                 </div>
-                <div class="course-body product-body">
-                    <div class="product-collection-tag"><?= h($product['collection_name']) ?> · <?= h($product['category']) ?></div>
-                    <h2><?= h($product['name']) ?></h2>
-                    <p class="product-shade">Tông màu: <?= h($product['shade']) ?></p>
-                    <p><?= h($product['description']) ?></p>
-                    <div class="swatch-row">
-                        <?php foreach ($swatches as $hex): ?>
-                            <span class="swatch-dot" style="background: <?= h($hex) ?>;"></span>
-                        <?php endforeach; ?>
-                    </div>
-                    <div class="price-row">
-                        <strong class="price-now"><?= formatPrice($product['price']) ?></strong>
+                <div class="fk-card-info">
+                    <h4><a href="index.php?page=product_detail&id=<?= (int)$product['id'] ?>"><?= h($product['name']) ?></a></h4>
+                    <p class="fk-card-shade"><?= h($product['collection_name']) ?> · <?= h($product['shade']) ?></p>
+                    <div class="fk-card-price">
                         <?php if (!empty($product['old_price'])): ?>
-                            <span class="price-old"><?= formatPrice($product['old_price']) ?></span>
+                            <span class="fk-price-sale"><?= formatPrice($product['price']) ?></span>
+                            <span class="fk-price-compare"><?= formatPrice($product['old_price']) ?></span>
+                        <?php else: ?>
+                            <span><?= formatPrice($product['price']) ?></span>
                         <?php endif; ?>
                     </div>
-                    <div class="product-actions">
-                        <a class="detail-button" href="index.php?page=product_detail&id=<?= (int)$product['id'] ?>">Xem chi tiết <span>→</span></a>
-                        <form method="POST" action="actions/cart_save.php">
-                            <input type="hidden" name="action" value="add">
-                            <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
-                            <input type="hidden" name="redirect" value="index.php?page=products&added=1">
-                            <button class="add-cart-btn" type="submit">+ Giỏ hàng</button>
-                        </form>
+                    <div class="fk-swatches">
+                        <?php foreach ($swatches as $hex): ?>
+                            <span class="fk-swatch" style="background: <?= h($hex) ?>;"></span>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </article>
