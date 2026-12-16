@@ -1,5 +1,5 @@
 FLEUR KNOWS ATELIER - Website bán mỹ phẩm (PHP & MySQL PDO)
-Lấy ý tưởng giao diện và thiết kế Rococo cổ tích từ Flower Knows.
+Lấy ý tưởng giao diện và thiết kế Rococo cổ tích từ Flower Knows, giữ nguyên cấu trúc bố cục & mẫu câu lệnh từ TX07_23DH201065.
 
 1. Cấu hình chạy trên XAMPP:
    - Đặt thư mục dự án vào htdocs (hoặc trỏ VirtualHost tới E:\WEBMYPHAM).

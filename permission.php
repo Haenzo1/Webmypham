@@ -30,7 +30,7 @@ function deny(string $message): void
     require __DIR__ . '/components/header.php';
     echo '<div class="workspace">';
     require __DIR__ . '/components/left.php';
-    echo '<main class="main-content"><section class="panel rococo-panel"><span class="eyebrow">LỖI PHÂN QUYỀN · 403</span><h1>403 - Từ chối truy cập</h1><p>' . h($message) . '</p><a class="button-link" href="index.php">Quay về trang chủ</a></section></main></div>';
+    echo '<main class="main-content fk-container fk-inner-main"><section class="panel"><span class="eyebrow">LỖI PHÂN QUYỀN · 403</span><h1>403 - Từ chối truy cập</h1><p>' . h($message) . '</p><a class="fk-btn-rose" href="index.php">Quay về trang chủ</a></section></main></div>';
     require __DIR__ . '/components/footer.php';
     exit;
 }

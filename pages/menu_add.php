@@ -5,8 +5,8 @@ $menus = $pdo->query(
 )->fetchAll();
 ?>
 
-<section class="page-intro">
-    <span class="eyebrow">QUẢN LÝ DANH MỤC</span>
+<section class="fk-page-header">
+    <span class="fk-eyebrow-rose">QUẢN LÝ DANH MỤC</span>
     <h1>Thêm danh mục menu</h1>
     <p>Thêm danh mục mỹ phẩm hoặc bộ sưu tập mới vào thanh điều hướng động.</p>
 </section>

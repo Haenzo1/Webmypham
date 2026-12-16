@@ -10,7 +10,7 @@ require __DIR__ . '/components/header.php';
 ?>
 <div class="workspace">
     <?php require __DIR__ . '/components/left.php'; ?>
-    <main class="main-content">
+    <main class="main-content fk-container fk-inner-main">
         <section class="panel rococo-panel auth-panel">
             <span class="eyebrow">FLEUR KNOWS · HỒ SƠ CÁ NHÂN</span>
             <h1>Thông tin cá nhân</h1>

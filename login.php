@@ -26,8 +26,8 @@ require __DIR__ . '/components/header.php';
                 <label for="password">Mật khẩu</label>
                 <input id="password" type="password" name="password" autocomplete="current-password" required placeholder="Mật khẩu mẫu: 123456">
             </div>
-            <button class="btn-rococo-primary" type="submit">Đăng nhập</button>
-            <a class="button-link" href="index.php">Trang chủ</a>
+            <button class="fk-btn-rose" type="submit">ĐĂNG NHẬP</button>
+            <a class="fk-btn-outline" href="index.php">TRANG CHỦ</a>
         </form>
         <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">
             Tài khoản mẫu (mật khẩu <code>123456</code>): <code>admin</code>, <code>khachhang</code>, <code>nhanvien</code>, <code>quanly</code>.
