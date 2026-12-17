@@ -27,12 +27,22 @@
                 </ul>
             </div>
             <div>
-                <h4>ACCOUNT &amp; RBAC</h4>
+                <h4>MY ACCOUNT</h4>
                 <ul>
-                    <li><a href="login.php">Sign In / Register</a></li>
-                    <li><a href="profile.php">My Profile</a></li>
-                    <li><a href="permissions.php">RBAC Tables</a></li>
-                    <li><a href="admin/index.php">Admin Portal</a></li>
+                    <?php if (isset($_SESSION['user_id'])): ?>
+                        <li><a href="profile.php">My Profile</a></li>
+                        <li><a href="index.php?page=cart">My Shopping Bag</a></li>
+                        <li><a href="logout.php">Sign Out</a></li>
+                    <?php else: ?>
+                        <li><a href="login.php">Sign In</a></li>
+                        <li><a href="register.php">Create Account</a></li>
+                        <li><a href="index.php?page=cart">Shopping Bag</a></li>
+                    <?php endif; ?>
+                    <?php if (isset($_SESSION['role_code']) && $_SESSION['role_code'] === 'admin'): ?>
+                        <li><a href="permission_manage.php">Quản lý phân quyền</a></li>
+                        <li><a href="permissions.php">Ba bảng quyền</a></li>
+                        <li><a href="admin/index.php">Trang Admin</a></li>
+                    <?php endif; ?>
                 </ul>
             </div>
             <div>

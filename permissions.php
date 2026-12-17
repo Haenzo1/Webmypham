@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/session.php';
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/permission.php';
+requireAdmin();
 $pageTitle = 'Vai trò và phân quyền';
 
 $roles = $pdo->query('SELECT code, name FROM roles ORDER BY code')->fetchAll();

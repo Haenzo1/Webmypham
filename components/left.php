@@ -43,9 +43,11 @@ $page = $page ?? '';
         <?php inMenu($menus); ?>
     </div>
 
-    <a class="fk-btn-outline menu-add-link" href="index.php?page=menu_add">
-        + Thêm menu
-    </a>
+    <?php if (function_exists('hasPermission') && hasPermission('menu.manage')): ?>
+        <a class="fk-btn-outline menu-add-link" href="index.php?page=menu_add">
+            + Thêm menu
+        </a>
+    <?php endif; ?>
 
     <div class="sidebar-note">
         Flower Knows Inspired<br>
