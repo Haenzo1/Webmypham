@@ -1,5 +1,0 @@
-<?php
-require_once __DIR__ . '/../session.php';
-unset($_SESSION['admin_id'], $_SESSION['admin_name'], $_SESSION['admin_role']);
-header('Location: login.php');
-exit;
