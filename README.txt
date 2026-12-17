@@ -5,7 +5,7 @@ Lấy ý tưởng giao diện và thiết kế Rococo cổ tích từ Flower Kno
    - Đặt thư mục dự án vào htdocs (hoặc trỏ VirtualHost tới E:\WEBMYPHAM).
    - Bật Apache và MySQL trong XAMPP Control Panel.
    - Mở phpMyAdmin, nhập file database.sql để tạo CSDL `webmypham` cùng toàn bộ bảng và dữ liệu mẫu.
-   - Truy cập: http://localhost/WEBMYPHAM/index.php
+   - Truy cập: http://localhost/WEBCUOI/index.php
 
 2. Tài khoản mẫu (tất cả dùng mật khẩu: 123456):
    - Admin: admin / admin@fleurknows.local (toàn quyền & đăng nhập admin/login.php)
